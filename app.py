@@ -215,48 +215,55 @@ elif menu == "Live Vision":
 
         cap = cv2.VideoCapture(0)
 
-        while st.session_state.camera_running:
-
-            success, frame = cap.read()
-
-            if not success:
-
-                break
-
-            (
-                frame,
-                humans,
-                vehicles,
-                animals
-            ) = vision.process_frame(frame)
-
-            human_metric.metric(
-                "Humans",
-                humans
+        if not cap.isOpened():
+            st.error("No camera available in this deployment environment.")
+            st.info(
+                "Live Vision requires a local webcam. In cloud deployments, /dev/video0 is usually unavailable."
             )
+            st.session_state.camera_running = False
+        else:
+            while st.session_state.camera_running:
 
-            vehicle_metric.metric(
-                "Vehicles",
-                vehicles
-            )
+                success, frame = cap.read()
 
-            animal_metric.metric(
-                "Animals",
-                animals
-            )
+                if not success:
+                    st.warning("Unable to read from the camera. Stopping Live Vision.")
+                    break
 
-            frame = cv2.cvtColor(
-                frame,
-                cv2.COLOR_BGR2RGB
-            )
+                (
+                    frame,
+                    humans,
+                    vehicles,
+                    animals
+                ) = vision.process_frame(frame)
 
-            frame_placeholder.image(
-                frame,
-                channels="RGB",
-                use_container_width=True
-            )
+                human_metric.metric(
+                    "Humans",
+                    humans
+                )
 
-        cap.release()
+                vehicle_metric.metric(
+                    "Vehicles",
+                    vehicles
+                )
+
+                animal_metric.metric(
+                    "Animals",
+                    animals
+                )
+
+                frame = cv2.cvtColor(
+                    frame,
+                    cv2.COLOR_BGR2RGB
+                )
+
+                frame_placeholder.image(
+                    frame,
+                    channels="RGB",
+                    use_container_width=True
+                )
+
+            cap.release()
 
         # In Streamlit / headless deployments, OpenCV GUI window cleanup is unnecessary
         # and may fail when OpenCV is installed as opencv-python-headless.
