@@ -1,4 +1,17 @@
+import sys
+import os
 from core.command_classifier import CommandClassifier
+
+sys.path.append
+
+os.path.append(
+    os.path.dirname(
+        os.path.dirname(
+            os.path.abspath(__file__)
+        )
+    )
+)
+
 
 clf = CommandClassifier()
 

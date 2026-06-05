@@ -6,56 +6,34 @@ class DroneCommandExecutor:
 
     def execute(self, command):
 
-        if command == "DRONE_TAKEOFF":
+        if command == "FOLLOW_FORWARD":
 
-            print("Drone TAKING OFF")
+            print("AI: Following Target")
 
-            self.altitude = 1
+        elif command == "MOVE_LEFT":
 
-        elif command == "DRONE_LAND":
+            print("AI: Moving Left")
 
-            print("Drone LANDING")
+        elif command == "MOVE_RIGHT":
 
-            self.altitude = 0
+            print("AI: Moving Right")
 
-        elif command == "DRONE_FORWARD":
+        elif command == "MOVE_UP":
 
-            print("Drone moving FORWARD")
+            print("AI: Moving Up")
 
-        elif command == "DRONE_BACKWARD":
+        elif command == "MOVE_BACK":
 
-            print("Drone moving BACKWARD")
+            print("AI: Moving Back")
 
-        elif command == "DRONE_LEFT":
+        elif command == "SEARCH_TARGET":
 
-            print("Drone moving LEFT")
+            print("AI: Searching Target")
 
-        elif command == "DRONE_RIGHT":
+        elif command == "STOP_FOR_OBSTACLE":
 
-            print("Drone moving RIGHT")
-
-        elif command == "DRONE_UP":
-
-            self.altitude += 1
-
-            print(
-                "Drone moving UP. Altitude:",
-                self.altitude
-            )
-
-        elif command == "DRONE_DOWN":
-
-            self.altitude -= 1
-
-            print(
-                "Drone moving DOWN. Altitude:",
-                self.altitude
-            )
-
-        elif command == "DRONE_STOP":
-
-            print("Drone STOPPED")
+            print("AI: Obstacle Detected")
 
         else:
 
-            print("Unknown Drone Command")
+            print("Manual:", command)
