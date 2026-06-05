@@ -1,3 +1,6 @@
+import os
+import tempfile
+
 import streamlit as st
 
 st.set_page_config(
@@ -209,7 +212,54 @@ elif menu == "Live Vision":
         )
         if camera_error is not None:
             st.write(f"Error details: {camera_error}")
-        st.session_state.camera_running = False
+
+        uploaded_video = st.file_uploader(
+            "Upload a video file to test Live Vision in a cloud environment",
+            type=["mp4", "mov", "avi", "mkv"]
+        )
+
+        if uploaded_video is not None:
+            with tempfile.NamedTemporaryFile(delete=False, suffix=".mp4") as temp_video:
+                temp_video.write(uploaded_video.read())
+                temp_path = temp_video.name
+
+            vision = VisionEngine()
+            cap = cv2.VideoCapture(temp_path)
+
+            human_metric = st.empty()
+            vehicle_metric = st.empty()
+            animal_metric = st.empty()
+            frame_placeholder = st.empty()
+
+            while cap.isOpened():
+                success, frame = cap.read()
+                if not success:
+                    break
+
+                (
+                    frame,
+                    humans,
+                    vehicles,
+                    animals
+                ) = vision.process_frame(frame)
+
+                human_metric.metric("Humans", humans)
+                vehicle_metric.metric("Vehicles", vehicles)
+                animal_metric.metric("Animals", animals)
+
+                frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+                frame_placeholder.image(
+                    frame,
+                    channels="RGB",
+                    use_container_width=True
+                )
+
+            cap.release()
+            os.remove(temp_path)
+
+        st.info(
+            "If you want full webcam Live Vision, run this app locally on a machine with a webcam."
+        )
     else:
         col1, col2 = st.columns(2)
 
