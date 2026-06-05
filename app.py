@@ -258,7 +258,8 @@ elif menu == "Live Vision":
 
         cap.release()
 
-        cv2.destroyAllWindows()
+        # In Streamlit / headless deployments, OpenCV GUI window cleanup is unnecessary
+        # and may fail when OpenCV is installed as opencv-python-headless.
 
 # VOICE AUTHENTICATION
 
