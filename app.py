@@ -167,9 +167,19 @@ Autonomous Action
 
 elif menu == "Live Vision":
 
-    import cv2
-
-    from core.vision_engine import VisionEngine
+    try:
+        import cv2
+        from core.vision_engine import VisionEngine
+    except ImportError as exc:
+        st.error("Live Vision is unavailable in this environment.")
+        st.write(
+            "OpenCV failed to import because the deployment environment is missing required libraries."
+        )
+        st.write(
+            "Use `opencv-python-headless` for headless deployment or install the system package that provides `libGL.so.1`."
+        )
+        st.write(f"Error: {exc}")
+        st.stop()
 
     st.title("Live Vision Module")
 

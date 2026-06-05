@@ -52,7 +52,7 @@ narwhals==2.22.0
 networkx==3.4.2
 numba==0.65.1
 numpy==1.26.4
-opencv-python==4.11.0.86
+opencv-python-headless==4.11.0.86
 packaging==26.2
 pandas==2.3.3
 pillow==12.2.0
