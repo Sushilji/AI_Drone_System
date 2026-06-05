@@ -189,39 +189,54 @@ elif menu == "Live Vision":
 
         st.session_state.camera_running = False
 
-    col1, col2 = st.columns(2)
+    camera_available = False
+    camera_error = None
 
-    with col1:
+    try:
+        test_cap = cv2.VideoCapture(0)
+        camera_available = test_cap.isOpened()
+        test_cap.release()
+    except Exception as exc:
+        camera_available = False
+        camera_error = exc
 
-        if st.button("Start Camera"):
+    if not camera_available:
+        st.warning(
+            "Live Vision is unavailable because no webcam is accessible in this environment."
+        )
+        st.info(
+            "This feature requires a local camera device. Cloud deployments typically do not expose /dev/video0."
+        )
+        if camera_error is not None:
+            st.write(f"Error details: {camera_error}")
+        st.session_state.camera_running = False
+    else:
+        col1, col2 = st.columns(2)
 
-            st.session_state.camera_running = True
+        with col1:
 
-    with col2:
+            if st.button("Start Camera"):
 
-        if st.button("Stop Camera"):
+                st.session_state.camera_running = True
 
-            st.session_state.camera_running = False
+        with col2:
 
-    human_metric = st.empty()
-    vehicle_metric = st.empty()
-    animal_metric = st.empty()
+            if st.button("Stop Camera"):
 
-    frame_placeholder = st.empty()
+                st.session_state.camera_running = False
 
-    if st.session_state.camera_running:
+        human_metric = st.empty()
+        vehicle_metric = st.empty()
+        animal_metric = st.empty()
 
-        vision = VisionEngine()
+        frame_placeholder = st.empty()
 
-        cap = cv2.VideoCapture(0)
+        if st.session_state.camera_running:
 
-        if not cap.isOpened():
-            st.error("No camera available in this deployment environment.")
-            st.info(
-                "Live Vision requires a local webcam. In cloud deployments, /dev/video0 is usually unavailable."
-            )
-            st.session_state.camera_running = False
-        else:
+            vision = VisionEngine()
+
+            cap = cv2.VideoCapture(0)
+
             while st.session_state.camera_running:
 
                 success, frame = cap.read()
