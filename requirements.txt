@@ -2,6 +2,7 @@ streamlit==1.36.0
 opencv-python==4.8.1.78
 ultralytics==8.1.8
 numpy==1.26.4
+<<<<<<< HEAD
 SpeechRecognition==3.10.4
 sounddevice==0.4.6
 scipy==1.11.4
@@ -11,3 +12,13 @@ markdown-it-py==2.2.0
 mdurl==0.1.2
 pygments==2.17.2
 rich==13.7.0
+=======
+SpeechRecognition
+pyaudio
+sounddevice
+scipy
+soundfile
+librosa
+streamlit
+#test
+>>>>>>> e2fa366f14946016e262f2625b1a5c954308a745
