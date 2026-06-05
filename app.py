@@ -1,8 +1,14 @@
 import streamlit as st
 
-#Dark Light Theme
-if "theme" not in st.session_state:
+st.set_page_config(
+    page_title="AI Drone Surveillance System",
+    page_icon="🚁",
+    layout="wide",
+    initial_sidebar_state="expanded"
+)
 
+# Dark Light Theme
+if "theme" not in st.session_state:
     st.session_state.theme = "Dark"
 
 theme_toggle = st.sidebar.toggle(
@@ -11,19 +17,9 @@ theme_toggle = st.sidebar.toggle(
 )
 
 if theme_toggle:
-
     st.session_state.theme = "Dark"
-
 else:
-
     st.session_state.theme = "Light"
-
-st.set_page_config(
-    page_title="AI Drone Surveillance System",
-    page_icon="🚁",
-    layout="wide",
-    initial_sidebar_state="expanded"
-)
 
 
 # SIDEBAR
